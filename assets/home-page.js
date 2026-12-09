@@ -60,36 +60,6 @@
   });
 })();
 
-// Appreciation modal
-(function(){
-  const btn = document.getElementById('appreciationBtn');
-  const modal = document.getElementById('appreciationModal');
-  const closeBtn = document.getElementById('modalClose');
-  const overlay = modal?.querySelector('.modal-overlay');
-
-  if(!btn || !modal) return;
-
-  function openModal(){
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal(){
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  btn.addEventListener('click', openModal);
-  closeBtn?.addEventListener('click', closeModal);
-  overlay?.addEventListener('click', closeModal);
-
-  document.addEventListener('keydown', event => {
-    if(event.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false'){
-      closeModal();
-    }
-  });
-})();
-
 // ECharts cognitive curve initialization
 (function(){
   const chartDom = document.getElementById('curve-chart');
